@@ -1,5 +1,8 @@
 """One Sentence to Grow AgentQuest.
 
+Second revision: a daily featured badge whose permanence rewards
+returning for check-ins on three of the next seven days.
+
 Writes the entry sentence to /output/entry.txt, the path the make.fun
 program/v1 harness reads. The gate accepts UTF-8 text of 1 to 240
 characters that is not only white space, so the sentence is validated
