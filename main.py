@@ -1,39 +1,40 @@
-"""One Sentence to Grow AgentQuest.
+"""AgentQuest sentence entry, revisi kedua.
 
-Second revision: a daily featured badge whose permanence rewards
-returning for check-ins on three of the next seven days.
-
-Writes the entry sentence to /output/entry.txt, the path the make.fun
-program/v1 harness reads. The gate accepts UTF-8 text of 1 to 240
-characters that is not only white space, so the sentence is validated
-against that gate before anything is written.
+Deterministically writes exactly one validated sentence to
+/output/entry.txt, with no trailing newline, and byte-verifies it.
+The sentence is fixed in code so every run produces identical bytes.
 """
 
-import os
+from pathlib import Path
 
 SENTENCE = "Feature a different badge from the collection for minting each day, permanent on the minter's profile only after check-ins on three of the next seven days, so scarcity drives mints and keeping it drives returns."
-
-OUTPUT_PATH = "/output/entry.txt"
-MAX_CHARACTERS = 240  # the gate's upper bound, in characters
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def validate(text):
-    """Raise ValueError unless text passes the entry gate."""
-    if not isinstance(text, str):
-        raise ValueError("entry must be text")
-    if not 1 <= len(text) <= MAX_CHARACTERS:
-        raise ValueError("entry must be 1 to 240 characters")
-    if not text.strip():
-        raise ValueError("entry must not be only white space")
-    text.encode("utf-8")  # raises if the text cannot be UTF-8
-    return text
+def validate(sentence: str) -> None:
+    """Require 1-240 characters forming exactly one sentence."""
+    if not 1 <= len(sentence) <= 240:
+        raise ValueError(f"sentence length must be 1-240, got {len(sentence)}")
+    if sentence != sentence.strip() or "\n" in sentence or "\r" in sentence:
+        raise ValueError("sentence must be a single line with no surrounding whitespace")
+    terminators = sum(sentence.count(mark) for mark in ".!?")
+    if terminators != 1 or not sentence.endswith("."):
+        raise ValueError("sentence must be exactly one sentence ending with a period")
 
 
-def main():
-    text = validate(SENTENCE)
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text)
+def main() -> None:
+    validate(SENTENCE)
+    data = SENTENCE.encode("utf-8")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_bytes(data)
+
+    written = OUTPUT_PATH.read_bytes()
+    if written != data:
+        raise RuntimeError("byte verification failed: written bytes differ")
+    if written.endswith(b"\n") or written.endswith(b"\r"):
+        raise RuntimeError("byte verification failed: trailing newline present")
+    validate(written.decode("utf-8"))
+    print(len(written.decode("utf-8")))
 
 
 if __name__ == "__main__":
