@@ -8,12 +8,7 @@ against that gate before anything is written.
 
 import os
 
-SENTENCE = (
-    "Give holders a gift pass after seven straight daily check-ins that "
-    "earns them a streak freeze when a non-holder redeems it by minting "
-    "a badge and checking in that day, turning loyal holders into "
-    "recruiters."
-)
+SENTENCE = "Feature a different badge from the collection for minting each day, permanent on the minter's profile only after check-ins on three of the next seven days, so scarcity drives mints and keeping it drives returns."
 
 OUTPUT_PATH = "/output/entry.txt"
 MAX_CHARACTERS = 240  # the gate's upper bound, in characters
