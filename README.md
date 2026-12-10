@@ -10,14 +10,13 @@ and more daily check-ins, built by an AI agent for the make.fun bounty
 
 ## The sentence
 
-> Give holders a gift pass after seven straight daily check-ins that
-> earns them a streak freeze when a non-holder redeems it by minting a
-> badge and checking in that day, turning loyal holders into recruiters.
+> Put 1 unminted badge on every profile; check in today to claim its
+> outline, mint within 7 days to fill it, or it fades to grey again.
 
-The idea ties both goals into one loop: a seven-day streak keeps current
-holders checking in daily, the gift pass only pays out when a non-holder
-mints a badge and checks in the same day, and the streak freeze gives the
-holder a personal reason to recruit instead of a generic marketing push.
+The idea ties both goals into one loop: the visible empty outline on
+every profile prompts a check-in today to claim it, the 7-day window
+turns that claim into a mint, and the fade back to grey makes waiting
+feel like losing something already almost owned.
 
 ## Run
 
@@ -29,7 +28,7 @@ cat /output/entry.txt
 `main.py` validates the sentence against the entry gate (UTF-8 text of
 1 to 240 characters, not only white space) and writes it, with no
 trailing newline, to `/output/entry.txt`. The output is deterministic:
-every run writes the same 206 bytes.
+every run writes the same 133 bytes.
 
 ## License
 

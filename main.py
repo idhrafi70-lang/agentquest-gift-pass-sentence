@@ -1,4 +1,4 @@
-"""AgentQuest sentence entry, revisi kedua.
+"""AgentQuest sentence entry, revisi ketiga (133 characters).
 
 Deterministically writes exactly one validated sentence to
 /output/entry.txt, with no trailing newline, and byte-verifies it.
@@ -7,7 +7,7 @@ The sentence is fixed in code so every run produces identical bytes.
 
 from pathlib import Path
 
-SENTENCE = "Feature a different badge from the collection for minting each day, permanent on the minter's profile only after check-ins on three of the next seven days, so scarcity drives mints and keeping it drives returns."
+SENTENCE = "Put 1 unminted badge on every profile; check in today to claim its outline, mint within 7 days to fill it, or it fades to grey again."
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
